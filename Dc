@@ -1,0 +1,38 @@
+clc;
+clear all;
+close all;
+
+% Constraint length
+K = 3;
+
+% Generator polynomials
+G1 = 5;
+G2 = 7;
+G3 = 5;
+
+% Input message
+msg = [1 0 1 0 1];
+
+disp('Message sequence:');
+disp(msg);
+
+% Create trellis
+trel = poly2trellis(K, [G1 G2 G3]);
+
+% Encoding
+coded = convenc(msg, trel);
+
+disp('Coded message:');
+disp(coded);
+
+% Traceback length
+tblen = length(msg);
+
+disp('Length of message:');
+disp(tblen);
+
+% Decoding using Viterbi
+decoded = vitdec(coded, trel, tblen, 'trunc', 'hard');
+
+disp('Decoded output:');
+disp(decoded);
